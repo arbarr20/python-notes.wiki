@@ -71,19 +71,19 @@ No será un curso detallado de python desde cero, se nombraran algunos detalles 
 
 8.2 [POO2](https://github.com/arbarr20/python-notes/wiki/8.2-POO-2)
 
-> 8.2.1 [MetaProgramación](https://github.com/arbarr20/python-notes/wiki/8.2.1-Metaprogramaci%C3%B3n)
+    8.2.1 [MetaProgramación](https://github.com/arbarr20/python-notes/wiki/8.2.1-Metaprogramaci%C3%B3n)
 
-> 8.2.2 [Decoradores](https://github.com/arbarr20/python-notes/wiki/8.2.2--Decoradores)    
+    8.2.2 [Decoradores](https://github.com/arbarr20/python-notes/wiki/8.2.2--Decoradores)    
 
-> 8.2.3 [Descriptores](https://github.com/arbarr20/python-notes/wiki/8.2.3-Descriptores)
+    8.2.3 [Descriptores](https://github.com/arbarr20/python-notes/wiki/8.2.3-Descriptores)
 
-> 8.2.4 [Propertys](Propertys)
+    8.2.4 [Propertys](Propertys)
 
-> 8.2.5 [interfaces](interfaces)
+    8.2.5 [interfaces](interfaces)
 
-> 8.2.6 [metaprogramación](metaprogramación)
+    8.2.6 [metaprogramación](metaprogramación)
 
-> 8.2.7 [clases abstractas](abstractas)
+    8.2.7 [clases abstractas](abstractas)
 
 9. [Generadores Parte 1 Apache log](https://github.com/arbarr20/python-notes/wiki/9.-Generadores-Parte-1-Apache-log)
 
