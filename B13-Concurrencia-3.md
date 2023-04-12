@@ -1,1 +1,20 @@
-# Concurrencia 3
+# Concurrencia 3 y Paralelismo
+
+La concurrencia se puede definir como hacer más de una cosa a la vez, o casi a la vez (escribir y ver noticias). Si tomamos en cuenta el ejemplo anterior, y hacemos una pausa en un instante de tiempo, vemos que no hacemos las cosas al tiempo, PAUSAMOS entre una y otra, hacemos como un intercambio en tiempo entre una actividad y la otra.
+
+El paralelismo sí que es trabajar más de una cosa a la vez de modo simultáneo, por ejemplo (caminas, comer chicle) Si tomamos en cuenta el ejemplo anterior, y hacemos una pausa en un instante de tiempo, vemos que SI hacemos las cosas al tiempo, estamos masticando (abriendo o cerrando la boca) y además dando un paso para caminar.
+
+* concurrencia: un servidor de red que se comunica con varios cientos de clientes, todos conectados a la vez
+* paralelismo: una gran operación matemática que se ejecuta a través de múltiples CORES de CPU
+
+En la concurrencia, y en el contexto que solo tenemos un CORE de CPU, la concurrencia esta implica multitarea, tenemos 2 tareas y estamos haciendo un task switch entre ambas
+
+Puede tener paralelismo si tienes múltiples CORES de CPU, aquí puedes obtener una ejecución simultánea. Si el número total de tareas supera el número de CPU, entonces cada CPU también realiza múltiples tareas
+
+
+Tipos de tareas: hay diferentes tipos de tareas, entre las que se destacan las tareas:
+
+* CPU BOUND: por lo general cálculos pesados matemáticos. Hacer una suma demasiado grande SIEMPRE está trabajando la CPU no hay tiempo muerto de espera
+* tareas de I/O entrada salida: peticiones de red, lectura, escritura, etc., su característica es que hay una cierta espera en su proceso, por ejemplo, la petición de red hay una espera mientras el servidor responde, hay un tiempo muerto. En las operaciones de lectura escritura, hay un tiempo muerto, mientas se escribe (esperar mientas escribe)
+
+
