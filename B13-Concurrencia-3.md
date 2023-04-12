@@ -9,12 +9,24 @@ El paralelismo sí que es trabajar más de una cosa a la vez de modo simultáneo
 
 En la concurrencia, y en el contexto que solo tenemos un CORE de CPU, la concurrencia esta implica multitarea, tenemos 2 tareas y estamos haciendo un task switch entre ambas
 
+> imagen
+
 Puede tener paralelismo si tienes múltiples CORES de CPU, aquí puedes obtener una ejecución simultánea. Si el número total de tareas supera el número de CPU, entonces cada CPU también realiza múltiples tareas
 
+> imagen
 
 Tipos de tareas: hay diferentes tipos de tareas, entre las que se destacan las tareas:
 
-* CPU BOUND: por lo general cálculos pesados matemáticos. Hacer una suma demasiado grande SIEMPRE está trabajando la CPU no hay tiempo muerto de espera
+* CPU BOUND (Vinculada a CPU): por lo general cálculos pesados matemáticos (cálculos con matrices), procesamiento de imágenes. Hacer una suma demasiado grande SIEMPRE está trabajando la CPU no hay tiempo muerto de espera, bueno NO hay CASI tiempo de espera.
+
 * tareas de I/O entrada salida: peticiones de red, lectura, escritura, etc., su característica es que hay una cierta espera en su proceso, por ejemplo, la petición de red hay una espera mientras el servidor responde, hay un tiempo muerto. En las operaciones de lectura escritura, hay un tiempo muerto, mientas se escribe (esperar mientas escribe)
 
+En el momento que una operacion de I/O se la pase la mayor parte del tiempo ESPERANDO se convierte en una I/O BOUND`. Por lo general son tareas como:
 
+* Esperar una entrada por el usuario
+* Redes
+* Procesamiento de archivos
+
+La mayoría de los programas “normales” están vinculados a I/O
+
+> imagen
