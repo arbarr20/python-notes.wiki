@@ -68,3 +68,12 @@ Las tareas pueden estar ejecutándose en sistemas distribuidos
 
 ## HILOS
 
+Un hilo es como una pequeña “tarea” que se ejecuta de manera independiente dentro de tu programa.
+
+* Hilo principal: cuando se ejecuta un programa en Python, inicia a ejecutar declaraciones en el HILO PRINCIPAL
+* Se puede crear otro HILO diferente al PRINCIPAL que lanza o ejecuta una función. Entonces comienza a ejecutar declaraciones el HILO PRINCIPAL y luego el HILO SECUNDARIO para lanzar su función correspondiente, El hilo finaliza al regresar o salir de la función.
+* La ejecución concurrente de declaraciones sucede cuando se ejecutan los 2 Ítems anteriores, con la aclaración de que no se ejecutan al mismo tiempo, se hace un suicheo entre ambos hilos, el PRINCIPAL Y EL SECUNDARIO
+
+![Hilos1.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/Hilos1.png)
+
+Ejemplo de Hilos como Clases: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva1.py](cuenta_regresiva1.py)
