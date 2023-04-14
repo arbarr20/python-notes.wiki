@@ -76,4 +76,24 @@ Un hilo es como una pequeña “tarea” que se ejecuta de manera independiente 
 
 ![Hilos1.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/Hilos1.png)
 
+### Hilos como clases
+
+En el siguiente ejemplo se configura un hilo dentro de una clase, cada instancia de esta clase es un hilo, ejecuta el siguiente ejemplo, analiza su ejecución y comentarios y entenderás como funciona, también verás el suicheo entre hilos.
+
 Ejemplo de Hilos como Clases: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva1.py](cuenta_regresiva1.py)
+
+### Hilos como funciones 
+
+se muestra como asignar un hilo para la ejecución de una función
+
+* Genera un objeto Thread, pero su método run() solo llama a la función dada.
+* Una vez que comienza un hilo, se ejecuta de forma independiente.
+* Usa `hilo.join()` para esperar a que un hilo termine su ejecución, suponga que tiene 2 hilos (h1 y h2), por alguna razón, desea que no 
+ ejecuten alternadamente (suicheo), más bien desea que se ejecute primero uno y luego el otro, para esto se pone en el código `h1.join()`, 
+ espera a que el hilo 1 termine y luego de esto el hilo 2 puede seguir su ejecución.
+
+Ejemplo de Hilos como Funciones: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva2.py](cuenta_regresiva2.py)
+
+### Hilos Demonios (Daemon Thread)
+
+el hilo se ejecutará en segundo plano y finalizará la ejecución automáticamente cuando la aplicación principal salga o se cierre inesperadamente. Es importante tener en cuenta que los hilos demonio no deben ejecutar tareas críticas de la aplicación, ya que podrían interrumpirse en cualquier momento.
