@@ -96,4 +96,135 @@ Ejemplo de Hilos como Funciones: [https://github.com/arbarr20/python-notes/blob/
 
 ### Hilos Demonios (Daemon Thread)
 
-el hilo se ejecutará en segundo plano y finalizará la ejecución automáticamente cuando la aplicación principal salga o se cierre inesperadamente. Es importante tener en cuenta que los hilos demonio no deben ejecutar tareas críticas de la aplicación, ya que podrían interrumpirse en cualquier momento.
+Los hilos demonio pueden crearse en Python utilizando el módulo threading y estableciendo el atributo `daemon` en `True` para el hilo específico.
+El hilo se ejecutará en segundo plano y finalizará la ejecución automáticamente cuando la aplicación principal(HILO PPAL) salga o se cierre inesperadamente. Es importante tener en cuenta que los hilos demonio no deben ejecutar tareas críticas de la aplicación, ya que podrían interrumpirse en cualquier momento.
+
+Ejemplo Hilo demonio:
+
+```python
+import threading
+import time
+import logging
+
+
+logging.basicConfig(format='[%(threadName)s] %(message)s', level=logging.DEBUG)
+
+# como la función es ejecutada por un Hilo demonio, esta se ejecuta
+# cada segundo hasta que el hilo principal termine.
+def daemon_thread():
+    logging.info("Iniciando hilo demonio...")
+    while True:
+        logging.info("El hilo demonio está haciendo algo...")
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    # Crear un hilo demonio
+    daemon = threading.Thread(target=daemon_thread)
+    daemon.setDaemon(True)
+    daemon.start()
+
+    logging.info("La aplicación principal ha comenzado.")
+
+    # Simular una ejecución de la aplicación
+    time.sleep(5)
+
+    logging.info("La aplicación principal está saliendo.")
+```
+
+### Acceso A la Memoria Compartida
+
+El principal problema al modificar una variable de memoria compartida en hilos es la posibilidad de que se produzcan condiciones de carrera o race conditions. Esto ocurre cuando varios hilos acceden y modifican una variable compartida al mismo tiempo, lo que puede generar resultados inesperados y errores en el programa.
+
+Para evitar las condiciones de carrera, es necesario implementar mecanismos de sincronización entre los hilos, como el uso de bloqueos o semáforos, para garantizar que solo un hilo acceda a la variable compartida en un momento dado y que otros hilos esperen hasta que la variable esté disponible.
+
+Ejemplo problem raice Condition:
+
+```python
+
+import threading
+import time
+import logging
+
+logging.basicConfig(format='[%(threadName)s] %(message)s', level=logging.DEBUG)
+
+counter = 0
+def increment():
+    global counter
+    for i in range(10):
+        time.sleep(1)
+        logging.info(counter)
+        counter += 1
+
+if __name__ == "__main__":
+    t1 = threading.Thread(target=increment)
+    t2 = threading.Thread(target=increment)
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    # aunque estamos diciendo que un hilo espere hasta que el otro termine,
+    # observe la ejecución del script y vera que hay la secuencia tiene errores.
+    logging.info(f"Valor final del contador:, {counter}")
+```
+
+### Sincronización de lo Hilos (Evitar el Race Condition)
+
+La biblioteca threading define los siguientes objetos para sincronizar hilos
+
+* Lock
+* RLock
+* Semaphore
+* BoundedSemaphore
+* Event
+* Condition
+
+#### Lock() - m = threading.Lock()
+
+**Bloqueo Mutex Bloqueo de exclusión mutua (Mutex)**: Se utiliza principalmente para sincronizar hilos para que solo un hilo pueda realizar modificaciones en datos compartidos en cualquier momento dado.
+
+```python
+m.acquire() # Adquiere el lock
+m.release() # Libera el lock
+```
+
+Solo un hilo puede adquirir el bloqueo (lock) con éxito en cualquier momento dado. Si otro hilo intenta adquirir el bloqueo cuando ya está en uso, se bloquea hasta que se libere el bloqueo.
+
+Los `Mutex Lock` son comunmente utilizados en TODAS secciones criticas del codigo (al momento de acceder a la memoria compartida). Es responsabilidad del programador identificar TODAS estas secciones criticas. De nada sirve aplicar lock en una función `Incrementear` y en la función `Decrementar` NO.
+
+Reglas importantes para seguir a la hora de trabajar con Lock:
+
+*  Los bloqueos adquiridos siempre deben ser liberados
+* Tenga Cuidado con las  excepciones, siga eldsiguiente flujo para no tener errores:
+
+```pyhton
+x_lock.acquire()
+try:
+ statements using x
+finally:
+ x_lock.release()
+```
+
+* use administrador de contexto para evitar algunos errores que python y acorrige, ya que adquiere y libera el lock automaticamente:
+
+```python
+with x_lock:
+      x += 1
+```
+
+* No escriba código que adquiera más de un mutex lock a la vez.
+
+```python
+with x_lock:
+      ...declaraciones
+    with y_lock:
+        ...declaraciones
+```
+Ejemplo de sincronización de Hilos con lock:
+
+1. [sinc_hilo_lock1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_lock1.py)
+2. [sinc_hilo_lock2.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_lock2.py)
+
+#### RLock() - m = threading.RLock()
+
+RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo reentrante". El bloqueo reentrante significa que un hilo puede adquirir el bloqueo múltiples veces antes de tener que liberarlo completamente (con el mismo número de liberaciones como el número de adquisiciones). En otras palabras, un hilo no se bloqueará al adquirir un bloqueo RLock que ya ha adquirido. Esto puede ser útil en situaciones en las que un hilo necesita adquirir el mismo bloqueo en diferentes secciones de código.
