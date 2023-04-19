@@ -88,10 +88,7 @@ se muestra como asignar un hilo para la ejecución de una función
 
 * Genera un objeto Thread, pero su método run() solo llama a la función dada.
 * Una vez que comienza un hilo, se ejecuta de forma independiente.
-* Usa `hilo.join()` para esperar a que un hilo termine su ejecución, suponga que tiene 2 hilos (h1 y h2), por alguna razón, desea que no 
- ejecuten alternadamente (suicheo), más bien desea que se ejecute primero uno y luego el otro, para esto se pone en el código `h1.join()`, 
- espera a que el hilo 1 termine y luego de esto el hilo 2 puede seguir su ejecución.
-
+* Usa `hilo.join()` para que el Hilo principal espere a que `hilo` termine, suponga que tiene 2 hilos (h1 y h2), por alguna razón el resultado del  hilo principal depende de la ejecución de estos 2 hilos, es por esto que se usa `h1.join() y h2.join` de esta forma no se obtendrá el resultado del hilo principal hasta que lo 2 hilos hayan terminado.
 Ejemplo de Hilos como Funciones: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva2.py](cuenta_regresiva2.py)
 
 ### Hilos Demonios (Daemon Thread)
@@ -227,4 +224,6 @@ Ejemplo de sincronización de Hilos con lock:
 
 #### RLock() - m = threading.RLock()
 
-RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo reentrante". El bloqueo reentrante significa que un hilo puede adquirir el bloqueo múltiples veces antes de tener que liberarlo completamente (con el mismo número de liberaciones como el número de adquisiciones). En otras palabras, un hilo no se bloqueará al adquirir un bloqueo RLock que ya ha adquirido. Esto puede ser útil en situaciones en las que un hilo necesita adquirir el mismo bloqueo en diferentes secciones de código.
+
+
+RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo reentrante". El bloqueo reentrante significa que un hilo puede adquirir el bloqueo _**múltiples**_ veces antes de tener que liberarlo completamente (con el mismo número de liberaciones como el número de adquisiciones). En otras palabras, un hilo no se bloqueará al adquirir un bloqueo RLock que ya ha adquirido. Esto puede ser útil en situaciones en las que un hilo necesita adquirir el mismo bloqueo en diferentes secciones de código.
