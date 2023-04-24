@@ -230,7 +230,7 @@ RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo 
 
 En el siguiente ejemplo se muestra el uso de RLock, ejecute el script paso a paso y podrá ver su funcionamiento.
 
-[sinc_hilo_RLock.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_RLock.py)
+[sinc_hilo_RLock.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_RLock.py)
 
 ### Semáforos
 
@@ -269,9 +269,22 @@ s.release
     para acceder al recurso compartido al comienzo. Esto se utiliza, por ejemplo, cuando un hilo necesita esperar a que otro hilo complete 
     cierta tarea antes de poder continuar con su propia tarea.
 
-Ejemplo semaforo [sinc_hilo_semaforo.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_semaforo.py),Aquí, acquire() y release() ocurren en diferentes
+Ejemplo semaforo [sinc_hilo_semaforo.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_semaforo.py),Aquí, acquire() y release() ocurren en diferentes
 hilos y en un orden diferente, A menudo se usa con problemas de productor-consumidor.
 
 ### Eventos
 
+En Python, los eventos (events) son una forma de comunicación entre los hilos.Los eventos se utilizan para señalar una condición que ha ocurrido y que otros hilos pueden estar esperando. Por ejemplo, si un hilo necesita esperar a que otro hilo complete una tarea antes de continuar, puede esperar en un objeto de evento hasta que el otro hilo señale que la tarea está completa. El hilo que señala la finalización de la tarea puede fijar el evento mediante el método set().
 
+La clase Event tiene los siguientes métodos y argumentos:
+
+Métodos
+
+* `set():` activa el objeto del evento, haciendo que todos los hilos que esperan en el objeto del evento se desbloqueen.
+* `clear():` desactiva el objeto del evento, haciendo que los hilos que esperan en el objeto del evento se bloqueen hasta que se active el evento.
+* `wait(timeout=None):` hace que el hilo actual espere hasta que el evento se active o hasta que expire el tiempo de espera. Si se proporciona el argumento timeout, se espera un número especificado de segundos antes de que se produzca un tiempo de espera.
+* `is_set():` devuelve un valor booleano que indica si el evento está activo o no.
+
+Argumentos
+
+No hay argumentos obligatorios para el constructor de Event(), pero se puede proporcionar un valor booleano inicial (por defecto False) que determina si el evento está activo o no en el momento de la creación del objeto.
