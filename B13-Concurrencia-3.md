@@ -176,7 +176,7 @@ La biblioteca threading define los siguientes objetos para sincronizar hilos
 * Event
 * Condition
 
-#### Lock() - m = threading.Lock()
+### Lock() - m = threading.Lock()
 
 **Bloqueo Mutex Bloqueo de exclusión mutua (Mutex)**: Se utiliza principalmente para sincronizar hilos para que solo un hilo pueda realizar modificaciones en datos compartidos en cualquier momento dado.
 
@@ -222,8 +222,56 @@ Ejemplo de sincronización de Hilos con lock:
 1. [sinc_hilo_lock1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_lock1.py)
 2. [sinc_hilo_lock2.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_lock2.py)
 
-#### RLock() - m = threading.RLock()
+### RLock() - m = threading.RLock()
+
+El Lock se toma por un solo Hilo a la vez, no importa la cantidad de hilos que tengamos. Ahora, es posible que el Lock sea tomado varias veces por UN hilo en distintas partes del código, pero hasta que  el Lock no sea liberado en TODAS las partes del código donde fue adquirido,  otro Hilo no podrá  adquirir el LOCK.
+
+RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo reentrante". El bloqueo reentrante significa que un hilo puede adquirir el bloqueo _**múltiples**_ veces antes de tener que liberarlo completamente (con el mismo número de liberaciones como el número de adquisiciones).
+
+En el siguiente ejemplo se muestra el uso de RLock, ejecute el script paso a paso y podrá ver su funcionamiento.
+
+[sinc_hilo_RLock.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_RLock.py)
+
+### Semáforos
+
+Los semáforos son una forma de controlar el acceso a recursos compartidos entre hilos concurrentes en programas que usan hilos. Los semáforos utilizan una variable llamada "contador" para registrar cuántos hilos pueden acceder al recurso compartido al mismo tiempo. Cuando un hilo desea acceder al recurso compartido, primero debe adquirir el semáforo. Si el contador del semáforo es mayor que cero, el semáforo se adquiere y el contador se decrementa. Si el contador es cero, el hilo se bloquea hasta que algún otro hilo libere el semáforo. Cuando un hilo termina de usar el recurso compartido, debe liberar el semáforo, incrementando así el contador.
+
+Sin embargo, se debe tener precaución al usar semáforos y es importante evitar **deadlocks y race conditions**. Los deadlocks se producen cuando dos o más hilos están bloqueados y esperando el mismo recurso, sin que ninguno pueda continuar. Los race conditions ocurren cuando dos o más hilos tratan de acceder o modificar los mismos datos al mismo tiempo, lo que puede provocar errores y datos inconsistentes.
+
+Los hilos se suichean solos, lo que hacemos es orientarlos, controlarlos en zonas críticas, como a la hora de acceder a memoria compartida
+
+* `acquire()` - Espera si el contador es 0, de lo contrario decrementa el contador y continúa.
+* `release()` - Incrementa el contador y señala a los hilos en espera (si hay alguno)
+
+Nota: A diferencia de los Locks, `acquire() / release()` pueden ser llamados en cualquier orden y por cualquier hilo.
+
+Hay varias aplicaciones de los semáforos:
+
+* Control de recursos: Puede limitar el número de hilos que realizan ciertas operaciones. Por ejemplo, realizar consultas a bases de datos, realizar conexiones de red, etc.
 
 
+```python
+"""
+s = threading.Semaphore(5)
+significa que se están creando 5 permisos para acceder al recurso compartido.
 
-RLock es una variante del objeto de bloqueo Lock en Python y significa "bloqueo reentrante". El bloqueo reentrante significa que un hilo puede adquirir el bloqueo _**múltiples**_ veces antes de tener que liberarlo completamente (con el mismo número de liberaciones como el número de adquisiciones). En otras palabras, un hilo no se bloqueará al adquirir un bloqueo RLock que ya ha adquirido. Esto puede ser útil en situaciones en las que un hilo necesita adquirir el mismo bloqueo en diferentes secciones de código.
+Por lo tanto, en este caso, sólo habrá 5 hilos (threads) que podrán acceder al recurso compartido al mismo tiempo, después de lo cual los demás hilos deberán esperar hasta que uno de los 5 hilos existentes libere su permiso.
+"""
+
+s = threading.Semaphore(5)
+# 5 = el número de permisos disponibles para acceder al recurso compartido
+s.acquire()
+s.release
+```
+
+* Señalización: Los semáforos pueden ser utilizados para enviar "señales" entre hilos. Por ejemplo, para hacer que un hilo despierte a otro hilo.
+  * s = threading.Semaphore(0): se está creando un semáforo con un valor inicial de cero. Esto significa que no habrá permisos disponibles 
+    para acceder al recurso compartido al comienzo. Esto se utiliza, por ejemplo, cuando un hilo necesita esperar a que otro hilo complete 
+    cierta tarea antes de poder continuar con su propia tarea.
+
+Ejemplo semaforo [sinc_hilo_semaforo.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_semaforo.py),Aquí, acquire() y release() ocurren en diferentes
+hilos y en un orden diferente, A menudo se usa con problemas de productor-consumidor.
+
+### Eventos
+
+
