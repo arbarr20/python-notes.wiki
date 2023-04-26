@@ -288,3 +288,45 @@ Métodos
 Argumentos
 
 No hay argumentos obligatorios para el constructor de Event(), pero se puede proporcionar un valor booleano inicial (por defecto False) que determina si el evento está activo o no en el momento de la creación del objeto.
+
+Ejempo de uso de Eventos con todos sus métodos:
+
+* [sinc_hilo_event2.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_event2.py)
+
+Los usos más comunes de los Eventos son:
+
+* Barreras:es un mecanismo de sincronización que se utiliza para asegurarse de que todos los hilos de un programa hayan alcanzado un punto de ejecución antes de continuar. ejempo barreras: [sinc_hilo_event_barriee.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_event_barriee.py)
+
+* Notificación: ejemplo- ejemplo: [sinc_hilo_event_notify.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_event_notify.py)
+
+### variables de condición - Condition Variables `threading.Condition`
+
+Permite a un hilo esperar por eventos y señala el momento en que otros hilos pueden continuar ejecutándose.
+ondition es similar a Event, pero a diferencia de Event, se puede utilizar para la sincronización de múltiples hilos en un orden específico. En particular, se puede utilizar para evitar deadlock (bloqueo de los hilos).
+
+Además de los métodos comunes a Python Event, Condition ofrece tres métodos adicionales:
+
+* acquire([timeout]): bloquea el objeto de condición hasta que se pueda adquirir un candado. Si timeout es None, el bloqueo es indefinido. Si timeout es un número, acquire() esperará un máximo de timeout segundos para adquirir el candado.
+
+* release(): libera el candado utilizado por acquire().
+
+* wait([timeout]): hace que el hilo espere hasta que otro hilo haga una llamada a notify() o notify_all() en el mismo objeto de condición. Si timeout es None, la espera es indefinida. Si timeout es un número, wait() esperará un máximo de timeout segundos.
+
+Loa siguientes métodod se utilizan para notificar a otros hilos que un evento ha ocurrido y que es tiempo de que reanuden ejecución.
+
+* notify(): desbloquea uno de los hilos que están esperando en el objeto de condición. Si varios hilos están en espera, la elección del hilo que será desbloqueado es arbitraria.
+
+* notify_all(): desbloquea todos los hilos que están esperando en el objeto de condición.
+
+Es importante tener en cuenta que los métodos notify() y notify_all() sólo tienen efecto si se llaman después de haber adquirido el candado correspondiente del objeto de condición Condition con el método acquire().
+
+En general, Condition se utiliza para comunicar entre hilos y sincronizar la ejecución de diferentes hilos. Es útil en escenarios donde múltiples hilos necesitan cooperar y coordinar sus acciones de forma ordenada.
+
+Tenemos 2  actores principales:
+
+**LOCK:** se utiliza para proteger el código que establece una especie de "condición" (por ejemplo, datos disponibles)
+
+**SIGNAL:** se utiliza para notificar a otros hilos que se ha cambiado el estado de una "condición".
+
+El patron comun donde se usa las Condition Variales son Producto/Consumidor
+
