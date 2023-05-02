@@ -369,11 +369,17 @@ Algunas de sus clases y métodos:
 * [q.empty()](https://docs.python.org/es/3/library/queue.html#queue.Queue.empty)
 * [q.full() ](https://docs.python.org/es/3/library/queue.html#queue.Queue.full)
 
-emento en la cola si hay un espacio libre disponible de inmediato, de lo contrario lanza la excepción Full (en ese caso se ignora timeout).
-
-* get(block=True, timeout=None)
 El uso de la cola se basa en adherirse estrictamente a las operaciones `get/put`. Si lo hace, no es necesario utilizar otros primitivos de sincronización.
+la sincronización en las colas se produce de manera interna sin necesidad de utilizar explícitamente un objeto de bloqueo (lock). Esto se debe a que las operaciones de `put` y `get` en la cola están diseñadas para ser "atómicas", es decir, para ser operaciones indivisibles que no pueden ser interrumpidas por otros hilos.
 
+Cuando se realiza una operación de `put` o `get`, la cola comprueba si hay otros hilos esperando en una cola de espera interna para esa operación. Si no hay hilos esperando, la operación se realiza sin problemas. Si hay hilos esperando, la cola activa el siguiente hilo en la cola de espera y le da acceso exclusivo a la cola. Esto asegura que sólo un hilo a la vez pueda `poner` y `obtener` elementos de la cola.
+
+En resumen, el módulo queue de Python implementa la sincronización internamente en las operaciones de `put` y `get` de las colas, de modo que los hilos puedan trabajar de forma segura sin necesidad de utilizar explícitamente un objeto de bloqueo.  
+
+hay un punto critico, y es que no se usa Lock aqui, las colas, tienen un mecanismo se señalización:
+
+* [q.task_done()](https://docs.python.org/es/3/library/queue.html#queue.Queue.task_done)
+* [q. join()](https://docs.python.org/es/3/library/queue.html#queue.Queue.join)
 
 
 
