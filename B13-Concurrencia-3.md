@@ -330,3 +330,50 @@ Tenemos 2  actores principales:
 
 El patron comun donde se usa las Condition Variales son Producto/Consumidor
 
+Imagine que hay una solo caja de memoria donde se pondrán guardar los elementos producidos y consumidos.
+Hay que  controlar que  el trabajo de ambos, sea sincronizado, cuando el productor desee poner  UN elemento en la caja:
+
+* Adquiere el `Lock` permiso para que solo él pueda escribir en la caja
+*`Notifica` al consumidor solo para avisarle que ya hay un elemento en la caja.
+* Libera el `Lock - release` para que el consumidor pueda acceder a la caja
+
+Cuando el  el consumidor quiera ir a la caja:
+
+* Debe Adquiere el `Lock` permiso para que solo él pueda escribir en la caja
+* Verificar si hay elementos en la caja:
+  * Si está vacía, debe `Esperar- wait()` a que el consumidor le `Notifique` que hay un elemento en la caja, aun así el consumidor debe 
+  liberar el `lock`
+* Si hay elementos en la caja este los consume, en la caja no debe quedar elementos
+* Libera el `Lock - release` para que el productor puede acceder a la caja
+
+Ejemplo1 Producto/Consumidor con condition: [sinc_hilo_condition1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_condition1.py)
+
+Ejemplo2 Producto/Consumidor con condition:[sinc_hilo_condition2.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/sinc_hilo_condition2.py) En este ejemplo se usa `wait()`, libera el lock cuando se está esperando y lo adquiere nuevamente cuando se despierta
+
+Nota:Trabajar con todas las primitivas de sincronización es mucho más complicado de lo que parece. Hay muchos casos extremos desagradables y cosas horribles que pueden salir mal, como un mal rendimiento, bloqueos, livelock, falta de recursos, programación extraña de la CPU, entre otros.
+> David Beazley
+
+## Hilos y Colas (Threads and Queues)
+
+Los programas con hilos de ejecución a menudo son más fáciles de manejar si se pueden organizar en componentes de productor/consumidor conectados por colas.
+
+![hilos-colas](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/productor-%20consumidor-hilos-colas.png)
+
+En lugar de "compartir" datos, los hilos solo se coordinan enviándose datos entre ellos. Se puede pensar en los "pipes" de Unix, si se quiere
+
+Algunas de sus clases y métodos:
+
+* [q = queue.Queue(maxsize=0)](https://docs.python.org/es/3/library/queue.html#queue.Queue)
+* [q.get() ](https://docs.python.org/es/3/library/queue.html#queue.Queue.get)
+* [q.put(item, block=True, timeout=None)](https://docs.python.org/es/3/library/queue.html#queue.Queue.put)
+* [q.empty()](https://docs.python.org/es/3/library/queue.html#queue.Queue.empty)
+* [q.full() ](https://docs.python.org/es/3/library/queue.html#queue.Queue.full)
+
+emento en la cola si hay un espacio libre disponible de inmediato, de lo contrario lanza la excepción Full (en ese caso se ignora timeout).
+
+* get(block=True, timeout=None)
+El uso de la cola se basa en adherirse estrictamente a las operaciones `get/put`. Si lo hace, no es necesario utilizar otros primitivos de sincronización.
+
+
+
+
