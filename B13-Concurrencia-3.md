@@ -381,5 +381,39 @@ hay un punto critico, y es que no se usa Lock aqui, las colas, tienen un mecanis
 * [q.task_done()](https://docs.python.org/es/3/library/queue.html#queue.Queue.task_done)
 * [q. join()](https://docs.python.org/es/3/library/queue.html#queue.Queue.join)
 
+Ejemplo1 de colas: [colas_hilos1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/colas_hilos1.py)
 
+Ejemplo2 de colas join() task_done:[colas_join_done.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/colas_join_done.py)
+
+Como nota final, Puedes tener tantos consumidores/proveedores como quieras conectados a la misma cola.En la práctica, trata de mantenerlo simple
+
+## El problema con los Hilos (Aestan, pero pueden mejorar)
+
+Suponga que la tarea que realizaremos es vinculada a la CPU (CPU-bound), estas tareas se caracterizan por hacer un uso constante de la CPU, no tienes tiempo de espera, como los cálculos matemáticos, los procesamientos de imágenes, etc., en este caso la tarea será decrementar en Uno el número 100000000.
+
+Lo haremos de 3 formas y algunas variantes entre ellos:
+
+Hilos: [test_hilos_cpub.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/test_hilos_cpub.py)
+1. dentro del script comparas el decremento con 2 hilos, esto es 2 hilos suicheandose para decrementar el número. Además, hay una función que decrementa el número pero en forma secuencial.
+Compare el resultado de los 2 hilos y la forma secuencial, verá que los resultados son muy  similares
+2.  reduzca el número de hilos a 1 y compare el resultado, de la ejecución con un solo hilo y la forma secuencial. Verá que el hilo tiene menor tiempo de ejecución.
+
+Procesos:[test_proces_cpub.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/test_proces_cpub.py)
+1. Creas 2 procesos para ejecutar la función que decrementa el número, además hay una función secuencial que también decrementa el número, la idea es comparar a estos 2, verá que la forma secuencial es mucho más rápida.
+
+2. Elimina un proceso, y compara la ejecución con la forma secuencial, verá que  AUNQUE la forma secuencial sigue siendo más rápida,  UN proceso hace más rápida la tarea que 2  PROCESOS
+
+## La verdad de los Hilos de Python
+
+Python maneja los hilos como un sistema real de hilos, esto quiere decir que es compatible con POSIX thread (hilos compatibles con los SO que tienen POSIX) y con el manejo de Hilos en Windows. Además,  los hilos son Administrados completamente por el sistema operativo anfitrión,  como el planificador/cambio de hilos.
+Todo el manejo de Hilos en Python está escrito en C.
+
+[aquí mas información del GIL](https://github.com/arbarr20/python-notes/wiki/B11-Gil)
+
+Hora como se mencionaba en los ejemplos de por qué hay problema con los hilos en Python, esto es por el famosísimo GIL.
+* El GIL Solo permite que un hilo de Python pueda ejecutarse en el intérprete a la vez.
+* Hay un "bloqueo global del intérprete" que controla cuidadosamente la ejecución del hilo.
+* El GIL asegura que cada hilo tenga acceso exclusivo a todo el intérprete interno cuando se está ejecutando.
+
+Un breve resumen del comportamiento del GIL
 
