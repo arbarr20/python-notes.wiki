@@ -415,5 +415,21 @@ Hora como se mencionaba en los ejemplos de por qué hay problema con los hilos e
 * Hay un "bloqueo global del intérprete" que controla cuidadosamente la ejecución del hilo.
 * El GIL asegura que cada hilo tenga acceso exclusivo a todo el intérprete interno cuando se está ejecutando.
 
-Un breve resumen del comportamiento del GIL
+### Comportamiento del GIl en Tareas (I/O = E/S)
+
+* Cuando se dice que se adquiere el GIL, esto significa que por ejemplo el hilo que lo adquiere toma el gil,  (está trabajando el hilo) y bloquea los demás hilos en el intérprete
+
+* Cuando se dice que Libera el GIL, es porque el hilo que tenía  GIL entro en una operación de (E/S= I/O) bloqueante. Es decir, cuando el hilo está trabajado obtiene el gil, cuando en el transcurso de esa tarea debe esperar  a que un proceso se complete, como esperar la respuesta de un servidor, etc. al iniciar esta espera libera el gil.
+
+* Cuando un hilo libera el gil, automatícente si hay más hilos esperando obtener el gil, estos  u obtienen para poder hacer su trabajo.
+
+* Si observa el Gil en Python es cooperativo, mientras  que hago una tarea y por acción de esta (I/O) debo esperar sin hacer nada, en vez de seguir  amarrando el gil en este tiempo muerto, lo libero para que otros lo aprovechen mientras espero. Es COOPERATIVO
+
+![gil-IO.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/gil-IO.png)
+
+### Comportamiento del GIl en Tareas enlazadas a la CPU (CPU Bound)
+
+Las tareas CPU-bound en Python son aquellas que consumen principalmente recursos de CPU en lugar de recursos de E/S (entrada/salida), como la lectura y escritura de archivos o la conexión a una base de datos. Estas tareas se caracterizan por ser intensivas en cálculos y suelen utilizar operaciones matemáticas o algoritmos complejos.
+
+Teniendo en cuenta lo anterior, el manejo del intérprete con este tipo de tareas, es distinto, La forma de lidiar con los hilos limitados por la CPU es que el intérprete realiza periódicamente una "verificación" (1check = 100ticks). Por defecto, se realiza cada 100 "ticks" del intérprete. El intervalo de verificación es un contador global que es completamente independiente de la planificación de hilos. En Python, el intérprete realiza una verificación periódica para tratar con hilos que están atascados en operaciones intensivas de CPU. Por defecto, esto ocurre cada 100 "ticks" del intérprete
 
