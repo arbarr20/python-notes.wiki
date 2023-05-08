@@ -411,9 +411,24 @@ Todo el manejo de Hilos en Python está escrito en C.
 [aquí mas información del GIL](https://github.com/arbarr20/python-notes/wiki/B11-Gil)
 
 Hora como se mencionaba en los ejemplos de por qué hay problema con los hilos en Python, esto es por el famosísimo GIL.
+* El Gil es implementacón del Interprete de python no del SO.
+* Es un Semaforo sin nombre POSIX.
+* Todo el bloqueo del intérprete se basa en señales (semaforos).
+* Para adquirir el GIL, comprueba si está libre. Si no, duerme y espera una señal.
+* Para liberar el GIL, libéralo y señaliza.
 * El GIL Solo permite que un hilo de Python pueda ejecutarse en el intérprete a la vez.
 * Hay un "bloqueo global del intérprete" que controla cuidadosamente la ejecución del hilo.
 * El GIL asegura que cada hilo tenga acceso exclusivo a todo el intérprete interno cuando se está ejecutando.
+
+Python no tiene un planificador de hilos (Thread Scheduling):
+* aclaración Thread Scheduling es diferente a GIL
+* No hay noción de prioridades de hilos, prelación, planificación de round-robin, etc.
+* Por ejemplo, la lista de hilos en el intérprete no se usa para nada relacionado con la ejecución de hilos
+* **Toda la planificación de hilos se deja al sistema operativo anfitrión (por ejemplo, Linux, Windows, etc.)**
+
+En la siguiente imagen puedes ver con claridad lo que se dijo anteriormente. 
+
+![manejo-hilos-SO.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/manejo-hilos-SO.png)
 
 ### Comportamiento del GIl en Tareas (I/O = E/S)
 
@@ -431,5 +446,35 @@ Hora como se mencionaba en los ejemplos de por qué hay problema con los hilos e
 
 Las tareas CPU-bound en Python son aquellas que consumen principalmente recursos de CPU en lugar de recursos de E/S (entrada/salida), como la lectura y escritura de archivos o la conexión a una base de datos. Estas tareas se caracterizan por ser intensivas en cálculos y suelen utilizar operaciones matemáticas o algoritmos complejos.
 
-Teniendo en cuenta lo anterior, el manejo del intérprete con este tipo de tareas, es distinto, La forma de lidiar con los hilos limitados por la CPU es que el intérprete realiza periódicamente una "verificación" (1check = 100ticks). Por defecto, se realiza cada 100 "ticks" del intérprete. El intervalo de verificación es un contador global que es completamente independiente de la planificación de hilos. En Python, el intérprete realiza una verificación periódica para tratar con hilos que están atascados en operaciones intensivas de CPU. Por defecto, esto ocurre cada 100 "ticks" del intérprete
+Teniendo en cuenta lo anterior, el manejo del intérprete con este tipo de tareas, es distinto. La forma de lidiar con los hilos limitados por la CPU es que el intérprete realiza periódicamente una "verificación" (1check = 100ticks). Por defecto, se realiza cada 100 "ticks" del intérprete. El intervalo de verificación es un contador global que es completamente independiente de la planificación de hilos. 
 
+NOTA:En nuestros ejemplos, cuando usamos SOLO la biblioteca threads, estamos trabajando con un SOLO CORE o NÚCLEO de la CPU, Solo cuando usamos bibliotecas que crean más PROCESOS como el módulo multiprocessing en el cual se usan Nuevos CORES para ejecución de tareas.
+
+Durante la verificación periódica,  Solo en el hilo principal, se ejecutarán los manejadores de señal pendiente si los hay, de Liberación y re-adquisición del GIL.Al liberar brevemente el GIL, otros hilos tienen la oportunidad de ejecutarse.
+
+* VARIOS HILOS DE EJECUCIÓN PARA TAREAS CPU BOUND ES MALA IDEA esto es por quese gastan  recursos adicionales que se necesitan para realizar una tarea específica. Por ejemplo, el overhead de un sistema operativo incluye la memoria y los ciclos de CPU que se utilizan para administrar y mantener el sistema en funcionamiento, en lugar de realizar la tarea principal para la que se utilizó la CPU.
+* ES MEJOR USAR UNA ALTERNATIVA SECUENCIAL (no hay overhead)
+* La fuente de este overhead: es la sobrecarga de la señalización (si la preguntadera = los Ticks periódicos), ya que Después de cada 100 
+  ticks, el intérprete sé:
+  * Bloquea un mutex.
+  * Señala en una variable de condición/semáforo donde otro hilo siempre está esperando.
+  * _Debido a que otro hilo está esperando, se activan procesos y llamadas al sistema adicionales de subprocesos para entregar la señal._
+
+Cuando se crean varios procesos con el módulo multiprocessing en Python, por defecto se crea un nuevo intérprete de Python para cada proceso, lo que significa que cada proceso tiene su propio espacio de memoria y su propio intérprete de Python. Esto hace que cada proceso sea independiente y no afecte a otros procesos, lo que puede ser útil en muchos escenarios de aplicaciones paralela
+
+Ya en este punto hay que hacer una aclaración muy importante:
+* puedes usar un hilo en un solo core de CPU para tareas vinculadas a la CPU (parece buena idea)
+* puede usar varios Hilos en un CORE o varios Hilos en Varios CORES para una tarea vinculada a la CPU (mala idea)
+
+**Aunque el módulo multiprocessing de Python utiliza procesos en lugar de hilos y cada proceso tiene su propio intérprete de Python, el problema del GIL aún puede existir cuando se utilizan múltiples procesos y _comparten recursos entre ellos._**Mas adelante veremos tecnicas para manejar de forma efectiva los recursos compartidos entre procesos.
+
+![gil-multiple-core.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/gil-multiple-core.png)
+
+Python puede comunicarse con C/C++, Las extensiones de C/C++ pueden liberar el bloqueo del intérprete y ejecutarse de manera independiente. Una vez liberado, el código C no debe realizar ningún procesamiento relacionado con el intérprete de Python u objetos de Python, El código C en sí debe ser seguro para subprocesos
+
+### Hay una luz para trabajar con HILOS
+
+Los hilos en un SOLO CORE son buenos para trabajar con tareas de E/S, Por ejemplo: un servidor de red que necesita mantener varios miles de conexiones TCP de larga duración, pero no realiza toneladas de procesamiento pesado de la CPU.
+Se preguntará por qué  es bueno Python en esto:
+• Python no está haciendo la programación, el sistema operativo es quien hace el manejo de hilos.(recuerdas?)
+• Por lo tanto, Python tendrá un comportamiento de respuesta similar a un programa en C con muchos hilos limitados por entrada/salida.
