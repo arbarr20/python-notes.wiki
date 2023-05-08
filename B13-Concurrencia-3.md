@@ -478,3 +478,70 @@ Los hilos en un SOLO CORE son buenos para trabajar con tareas de E/S, Por ejempl
 Se preguntará por qué  es bueno Python en esto:
 • Python no está haciendo la programación, el sistema operativo es quien hace el manejo de hilos.(recuerdas?)
 • Por lo tanto, Python tendrá un comportamiento de respuesta similar a un programa en C con muchos hilos limitados por entrada/salida.
+
+## Procesos y Mensajes
+
+Como se dijo anteriormente Cuando se crean varios procesos con el módulo multiprocessing en Python, por defecto se crea un nuevo intérprete de Python para cada proceso, lo que significa que cada proceso tiene su propio espacio de memoria y su propio intérprete de Python. Esto hace que cada proceso sea independiente y no afecte a otros procesos, lo que puede ser útil en muchos escenarios de aplicaciones paralela, Pero e con la salvedad  que los diferentes intérpretes cooperen enviándose mensajes entre sí.
+
+### Paso de Mensajes entre Procesos
+
+![paso-mensajes-procesos.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/paso-mensajes-procesos.png)
+
+Parece simple:
+* Cada instancia de Python es independiente
+* Los programas simplemente envían y reciben mensajes
+
+Pero hay Dos problemas principales:
+* ¿Qué es un mensaje?
+* ¿Cuál es el mecanismo de transporte?
+
+### Mensajes
+
+Un mensaje es simplemente un conjunto de bytes (un búfer), es decir, una representación "serializada" de algunos datos. Crear datos serializados en Python es fácil.
+
+usamos el modulo [pickled](https://github.com/arbarr20/python-notes/wiki/B10.-Generadores--Parte-2---SO-Python---Concurrencia-1#pickled de python
+
+* `pickle.dump(someobj,f)`: serializa
+* `someobj = pickle.load(f)`: des-serializa
+
+Aquí, un archivo podría ser un archivo, un pipe, un envoltorio alrededor de un socket, etc.
+
+Tambien puedes usar pickle para convertir objetos en cadenas de bytes,Podría utilizar esto para incrustar un objeto Python en una carga útil de mensaje:
+* `s = pickle.dumps(someobj)`
+* `someobj = pickle.loads(s)`
+
+Usar pickle es casi demasiado fácil
+* Casi cualquier objeto de Python funciona
+* Tipos incorporados (listas, diccionarios, tuplas, etc.)
+* Instancias de clases definidas por el usuario
+* Estructuras de datos recursivas
+
+Excepciones
+* Archivos y conexiones de red
+* Ejecución de generadores, etc.
+
+Hay una implementación alternativa de pickle llamada cPickle (escrita en C). Úsela siempre que sea posible, ya que es mucho más rápida.Hay algunas cosas que cPickle no puede hacer, pero son algo oscuros si se te complica su uso, pues te pasas a pickle.
+
+* `import cPickle as pickle`
+* `pickle.dump(someobj,f)`
+
+### Mecanismo de Trasporte
+
+Python tiene varios mecanismos de bajo nivel
+* Pipes
+* Sockets
+* FIFOs
+
+Librerías proporcionan acceso a otros sistemas(nodos, clusters).
+* MPI
+* XML-RPC
+
+veamos un ejemplo de Lanzando un subproceso (subprocess-bajo nivel) y conectándolo mediante un pipe, el esquema es el siguiente:
+
+![subprocess-pipe.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/subprocess-pipe.png)
+
+Comúnmente se usa  subprocess para ejecutar programas separados y recolectar su salida (por ejemplo, comandos del sistema).
+Sin embargo, si se coloca una capa de pickling alrededor de los archivos, se vuelve mucho más interesante.
+Se convierte en un canal de comunicación donde se pueden enviar prácticamente cualquier objeto de Python.
+
+
