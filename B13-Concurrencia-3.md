@@ -540,7 +540,26 @@ veamos un ejemplo de Lanzando un subproceso (subprocess-bajo nivel) y conectánd
 
 ![subprocess-pipe.png](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/subprocess-pipe.png)
 
-Comúnmente se usa  subprocess para ejecutar programas separados y recolectar su salida (por ejemplo, comandos del sistema).
+Comúnmente se usa  subprocess para ejecutar programas separados y recolectar su salida (por ejemplo, comandos del sistema asi:)
+
+```python
+import subprocess
+import logging
+
+
+logging.basicConfig(level=logging.DEBUG, format='[%(threadName)s:%(process)d] %(message)s')
+
+
+# del contenido de test.txt muestrame la linea que tenga la palabra 'unas'
+p1 = subprocess.run(['cat', 'python/coleccion_scripts_python/test.txt'],
+                    capture_output=True, text=True)
+logging.debug(p1.stdout)
+# se indica que la entrada estándar de del proceso p2 no sera el habitual (teclado) sino que cambia,
+# por la salida del proceso p1.
+p2 = subprocess.run(['grep', '-n', 'unas'], capture_output=True, text=True, input=p1.stdout)
+logging.debug(p2.stdout)
+```
+
 Sin embargo, si se coloca una capa de pickling alrededor de los archivos, se vuelve mucho más interesante.
 Se convierte en un canal de comunicación donde se pueden enviar prácticamente cualquier objeto de Python.
 
