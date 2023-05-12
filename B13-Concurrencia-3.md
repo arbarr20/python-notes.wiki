@@ -561,6 +561,39 @@ logging.debug(p2.stdout)
 ```
 
 Sin embargo, si se coloca una capa de pickling alrededor de los archivos, se vuelve mucho más interesante.
-Se convierte en un canal de comunicación donde se pueden enviar prácticamente cualquier objeto de Python.
+Se convierte en un canal de comunicación donde se pueden enviar prácticamente cualquier objeto de Python como se muestra en el siguiente ejemplo.
 
+[padre1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/padre1.py)
+[hijo1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/hijo1.py)
 
+Se pueden tener muchos intérpretes de Python, hasta 1000 comunicándose entre sí. Hay que saber muy bien lo que está haciendo cuando usamos el módulo  subprocess,  ya que sus clases tiene una gran cantidad de argumentos, y estos pueden tener significados distintos según su aplicación.
+
+## Módulo Multiprocessing
+
+Este es un módulo para escribir programas Python concurrentes basados en procesos de comunicación, Un módulo que es especialmente útil para el procesamiento concurrente de enlaces de CPU.En lugar de objetos "Thread", ahora trabajas con objetos "Process".
+
+Los procesos se ejecutan hasta que se detiene el método run(). Una sugerencia es que se deben lanzar los procesos en el bloque `if __name__ == '__main__'`.
+
+Algunos Métodos importantes:
+
+* [multiprocessing.Process](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process)
+* [Process.run](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.run)
+* [Process.start](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.start)
+*[Process.join](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.join):Cuando se 
+  crea un proceso secundario utilizando multiprocessing, este proceso se inicia de manera asincrónica y se ejecuta en paralelo con el 
+  proceso principal. Si el proceso principal termina su ejecución antes de que el proceso secundario termine, el proceso secundario seguirá 
+  ejecutándose en segundo plano.
+
+  Para evitar que esto suceda, se utiliza el método join() para esperar a que el proceso secundario termine. Si el método join() se llama en 
+  un proceso secundario, el proceso secundario esperará a que su proceso padre (el proceso principal) termine su ejecución antes de 
+  finalizar. Si el método join() se llama en el proceso principal después de haber creado un proceso secundario, el proceso principal 
+  esperará a que el proceso secundario termine antes de continuar con su propia ejecución.
+
+* [Process.daemon](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.daemon):El 
+  método daemon de la biblioteca multiprocessing de Python se utiliza para indicar si un proceso secundario creado con 
+  multiprocessing.Process es un demonio o no. Cuando un proceso se ejecuta como demonio, se ejecutará en segundo plano mientras el proceso 
+  principal continúa su ejecución, y se finalizará cuando el proceso principal termine de ejecutarse.
+
+* [Process.terminate](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.terminate)
+
+ejemplo- multiprocessing: [multiprocessing-1.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-1.py)
