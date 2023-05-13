@@ -597,3 +597,30 @@ Algunos Métodos importantes:
 * [Process.terminate](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.terminate)
 
 ejemplo- multiprocessing: [multiprocessing-1.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-1.py)
+
+### PIPES comunicación entre procesos
+
+Los pipes (tuberías) en un sistema operativo se utilizan para que dos procesos puedan comunicarse entre sí a través de un canal unidireccional. Un proceso escribe en el extremo de entrada del pipe mientras que otro proceso lee desde el extremo de salida del pipe. De esta manera, los datos se transmiten de forma secuencial y bidireccional entre los procesos.
+
+El sistema operativo utiliza un buffer intermedio para almacenar los datos que se están transmitiendo en el pipe. Si el proceso que escribe datos en el pipe es más rápido que el proceso que los lee, el buffer se llena y el proceso de escritura se bloquea hasta que haya espacio suficiente en el buffer. De manera inversa, si el proceso de lectura es más rápido que el proceso de escritura, el buffer se vacía y el proceso de lectura se bloquea hasta que haya suficientes datos para leer.
+
+como en los procesos no hay Memoria distribuida:
+
+* Con multiprocessing, no hay estructuras de datos compartidas
+* Cada proceso está completamente aislado
+* Dado que no hay estructuras compartidas, se olvida todo lo relacionado con bloqueos
+* Todo se centra en el envío de mensajes
+
+Algunos Métodos importantes que usa mumtiprocessing con los PIPES:
+
+* [multiprocessing.Pipe](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Pipe)
+* [Connection.send](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.connection.Connection.send)
+* [Connection.recv](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.connection.Connection.recv)
+* [Connection.send_bytes](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.connection.Connection.send_bytes)
+* [Connection.recv_bytes](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.connection.Connection.recv_bytes)
+* [Connection.poll](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.connection.Connection.poll)
+
+En el siguiente ejemplo donde se comunicarán 2 procesos con tuberías,  tener muy en cuanta el uso de `connection.close()`, ya que Esta función se utiliza generalmente después de que un proceso haya terminado de enviar o recibir datos a través del pipe y ya no necesite la conexión. Al cerrar  esa conexión, se libera los recursos asociados a ella. Esta función debe utilizarse con precaución, por el hecho de que cerrar la conexión demasiado pronto o en el momento equivocado puede llevar a problemas como bloqueos en la comunicación o la pérdida de datos.
+Por ejemplo, si un productor envía datos a través de un pipe a un consumidor y cierra la conexión antes de que el consumidor termine de recibir todos los datos, el consumidor podría perder algunos datos y no ser capaz de completar su trabajo. En este caso, cerrar la conexión antes de tiempo sería un uso inadecuado de connection.close().
+
+ejemplo comunicación procesos con pipes: [multiprocessing-pipes.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/multiprocessing-pipes.py)
