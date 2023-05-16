@@ -624,3 +624,35 @@ En el siguiente ejemplo donde se comunicarán 2 procesos con tuberías,  tener m
 Por ejemplo, si un productor envía datos a través de un pipe a un consumidor y cierra la conexión antes de que el consumidor termine de recibir todos los datos, el consumidor podría perder algunos datos y no ser capaz de completar su trabajo. En este caso, cerrar la conexión antes de tiempo sería un uso inadecuado de connection.close().
 
 ejemplo comunicación procesos con pipes: [multiprocessing-pipes.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/multiprocessing-pipes.py)
+
+
+La función Pipe() imita en gran medida el comportamiento de las tuberías de Unix. Sin embargo, opera a un nivel más alto, no es un flujo de bytes de bajo nivel. Se envían mensajes discretos que son objetos de Python (serializados) o búferes.
+
+### Colas (Queues)
+
+Cuando se usan múltiples procesos, uno generalmente usa el paso de mensajes para la comunicación entre procesos y evita tener que usar primitivas de sincronización como locks.
+
+Para pasar mensajes se puede usar [Pipe()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Pipe) (para una conexión entre dos procesos) o una cola (queue)(que permite múltiples productores y consumidores).
+
+Los tipos [Queue](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Queue), [SimpleQueue](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.SimpleQueue) y [JoinableQueue](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue) son colas multi-productor, multi-consumidor FIFO (primero en entrar, primero en salir) modeladas en [queue.Queue](https://docs.python.org/es/3/library/queue.html#queue.Queue) en la biblioteca estándar. Se diferencian en que [Queue](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Queue) carece de [task_done()](https://docs.python.org/es/3/library/queue.html#queue.Queue.task_done) y [join()](https://docs.python.org/es/3/library/queue.html#queue.Queue.join) métodos introducidos en Python 2.5 [queue.Queue](https://docs.python.org/es/3/library/queue.html#queue.Queue) class.
+
+Si usa [JoinableQueue](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue), entonces debe llamar a [JoinableQueue.task_done()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue.task_done) para cada tarea eliminada de la cola (queue) o de lo contrario el semáforo utilizado para contar el número de tareas sin terminar puede eventualmente desbordarse, lanzando un excepción.
+
+Algunos Métodos Importantes:
+
+* [q = Queue()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Queue)
+* [q.put(item)](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Queue.put)
+* [item = q.get()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Queue.get)
+* [q = JoinableQueue()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue)
+  * [q.task_done()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue.task_done) 
+  * [q.join() ](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.JoinableQueue.join)
+
+
+Una característica sutil de las colas es que tienen un "hilo alimentador" detrás de escena.
+* Colocar un elemento en una cola devuelve inmediatamente (permitiendo que el productor siga trabajando).
+* aaEl hilo alimentador trabaja solo para transmitir datos a los consumidores.
+
+Ejemplo colas-multiprocessing: [multiprocessing-queues.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-queues.py)
+
+## Introduccion Pool de Procesos
+
