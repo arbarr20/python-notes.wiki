@@ -654,5 +654,33 @@ Una característica sutil de las colas es que tienen un "hilo alimentador" detr�
 
 Ejemplo colas-multiprocessing: [multiprocessing-queues.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-queues.py)
 
-## Introduccion Pool de Procesos
+## Introduccion Pool de Procesos con multiprocessing
 
+La idea general de Pool es (piscina), entonces, crear un conjunto de procesos destinados a una tarea. En él. Ejemplo que pondremos más adelante es calcular el `sha512()` de todos los ficheros dentro de un directorio.
+Se le dice a Python, créame un número "x" de procesos, y asígnales estas tareas para que las ejecutes en paralelo. Python retornará, él resulta dato en un objeto propio del "pool" el cual se debe recuperar con "alguna función propia de la biblioteca". Luego accedemos a los resultados y los guardamos en algún lado.
+
+Algumos métodos utilizados:
+
+* [p = multiprocessing.pool()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.Pool)
+* [p.apply_async(funcion,(args,))](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.Pool.apply_async): ejecuta la funcion con el numero de procesos definidos de forma paralela. devuelve un objeto AsyncResult que es el que contine el resultado, para obtener este resultado se usa [resultado = retorno_apply_async.get(timeout)](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.AsyncResult.get)
+
+script ejemplo: [multiprocessing-pool.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-pool.py)
+
+Para este script en concreto se crean 2 procesos, se definen las rutas de los ficheros dentro del directorio especificado, se le asigna a cada proceso una ruta de cada fichero para que haga el proceso de hash, por ejemplo (fichero 1 al proceso 1, fichero 2 al proceso 2, fichero 3 al proceso 1 cuando termine con el fichero 1) esto no lo asignamos nosotros, esto lo hace Python con `p.apply_async(compute_digest, (fullname,))`. Lo curioso es que para cada proceso que va ejecutando y termina, su resultado es retornado como un objeto algo como` (multiprocessing.pool.ApplyResult object at 0x10b72a750>)`, al final tendremos varios de estos objetos por cada tarea terminada por cada proceso. Seguidamente, para obtener nuestro resultado se usa el `ApplyResult.get()` esto retorna el resultado concreto de la tarea realizada(el hash de cada ruta) pero con 2 condiciones, si la tarea aún no ha sido terminada se espera hasta que termine y si esta termina, pues la muestra.
+
+## Alternativas a Hilos y Procesos
+
+Principalmente, esto se centra en la E/S asincrónica y la multiplexación de E/S.
+
+Se intenta hacer que un único proceso de Python funcione lo más rápido posible sin ninguna sobrecarga de hilos/procesos (por ejemplo, cambio de contexto, espacio de pila, entre otros).  usar un solo hilo de forma eficiente par tareas de I/O
+
+Dos enfoques
+
+Programación basada en eventos
+* Convertir todo el manejo de E/S en eventos
+* Realizar todo a través de controladores de eventos
+* asyncore (descontinuado en 3.6 lo eliminarán el python 3.12), Twisted, etc.
+
+ Corrutinas
+* Multitarea cooperativa en Python
+* Tasklets, green threads, etc.
