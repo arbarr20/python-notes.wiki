@@ -90,7 +90,7 @@ se muestra como asignar un hilo para la ejecución de una función
 * Genera un objeto Thread, pero su método run() solo llama a la función dada.
 * Una vez que comienza un hilo, se ejecuta de forma independiente.
 * Usa `hilo.join()` para que el Hilo principal espere a que `hilo` termine, suponga que tiene 2 hilos (h1 y h2), por alguna razón el resultado del  hilo principal depende de la ejecución de estos 2 hilos, es por esto que se usa `h1.join() y h2.join` de esta forma no se obtendrá el resultado del hilo principal hasta que lo 2 hilos hayan terminado.
-Ejemplo de Hilos como Funciones: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva2.py](cuenta_regresiva2.py)
+Ejemplo de Hilos como Funciones: [cuenta_regresiva2.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva2.py)
 
 ### Hilos Demonios (Daemon Thread)
 
