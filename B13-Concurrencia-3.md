@@ -80,7 +80,8 @@ Un hilo es como una pequeña “tarea” que se ejecuta de manera independiente 
 
 En el siguiente ejemplo se configura un hilo dentro de una clase, cada instancia de esta clase es un hilo, ejecuta el siguiente ejemplo, analiza su ejecución y comentarios y entenderás como funciona, también verás el suicheo entre hilos.
 
-Ejemplo de Hilos como Clases: [https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva1.py](cuenta_regresiva1.py)
+Ejemplo de Hilos como Clases: [cuenta_regresiva1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/Hilos/cuenta_regresiva1.py)
+
 
 ### Hilos como funciones 
 
