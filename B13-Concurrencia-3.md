@@ -596,7 +596,7 @@ Algunos Métodos importantes:
 
 * [Process.terminate](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing#multiprocessing.Process.terminate)
 
-ejemplo- multiprocessing: [multiprocessing-1.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-1.py)
+ejemplo- multiprocessing: [multiprocessing-1.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/multiprocessing-1.py)
 
 ### PIPES comunicación entre procesos
 
@@ -652,7 +652,7 @@ Una característica sutil de las colas es que tienen un "hilo alimentador" detr�
 * Colocar un elemento en una cola devuelve inmediatamente (permitiendo que el productor siga trabajando).
 * aaEl hilo alimentador trabaja solo para transmitir datos a los consumidores.
 
-Ejemplo colas-multiprocessing: [multiprocessing-queues.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-queues.py)
+Ejemplo colas-multiprocessing: [multiprocessing-queues.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/multiprocessing-queues.py)
 
 ## Introduccion Pool de Procesos con multiprocessing
 
@@ -664,7 +664,7 @@ Algumos métodos utilizados:
 * [p = multiprocessing.pool()](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.Pool)
 * [p.apply_async(funcion,(args,))](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.Pool.apply_async): ejecuta la funcion con el numero de procesos definidos de forma paralela. devuelve un objeto AsyncResult que es el que contine el resultado, para obtener este resultado se usa [resultado = retorno_apply_async.get(timeout)](https://docs.python.org/es/3/library/multiprocessing.html?highlight=multiprocessing%20pool#multiprocessing.pool.AsyncResult.get)
 
-script ejemplo: [multiprocessing-pool.py](https://github.com/arbarr20/python-notes/blob/COYPA/concurrencia3_paralelismo/scripts/procesos/multiprocessing-pool.py)
+script ejemplo: [multiprocessing-pool.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/procesos/multiprocessing-pool.py)
 
 Para este script en concreto se crean 2 procesos, se definen las rutas de los ficheros dentro del directorio especificado, se le asigna a cada proceso una ruta de cada fichero para que haga el proceso de hash, por ejemplo (fichero 1 al proceso 1, fichero 2 al proceso 2, fichero 3 al proceso 1 cuando termine con el fichero 1) esto no lo asignamos nosotros, esto lo hace Python con `p.apply_async(compute_digest, (fullname,))`. Lo curioso es que para cada proceso que va ejecutando y termina, su resultado es retornado como un objeto algo como` (multiprocessing.pool.ApplyResult object at 0x10b72a750>)`, al final tendremos varios de estos objetos por cada tarea terminada por cada proceso. Seguidamente, para obtener nuestro resultado se usa el `ApplyResult.get()` esto retorna el resultado concreto de la tarea realizada(el hash de cada ruta) pero con 2 condiciones, si la tarea aún no ha sido terminada se espera hasta que termine y si esta termina, pues la muestra.
 
