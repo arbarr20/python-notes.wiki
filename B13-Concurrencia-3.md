@@ -684,3 +684,23 @@ Programación basada en eventos
  Corrutinas
 * Multitarea cooperativa en Python
 * Tasklets, green threads, etc.
+
+
+### Generadores
+
+[repaso-generadores](https://github.com/arbarr20/python-notes/wiki/B10.-Generadores--Parte-2---SO-Python---Concurrencia-1#repaso-generadores)
+
+[Generadores de forma grafica](https://jarroba.com/generadores-en-python-la-base-del-streaming/)
+
+### Corrutinas Funciones generaoras
+
+[corrutinas-y-concurrencia](https://github.com/arbarr20/python-notes/wiki/B10.-Generadores--Parte-2---SO-Python---Concurrencia-1#generadores-parte-2---corrutinas-y-concurrencia)
+
+### Un genedador puede ceder el Control (esta es la magia)
+
+Sin usar yielf from
+
+
+Usando Yield from:
+
+[yield-from](https://github.com/arbarr20/python-notes/wiki/9.-Generadores-Parte-1-Apache-log#yield-from)
