@@ -358,7 +358,7 @@ Nota:Trabajar con todas las primitivas de sincronización es mucho más complica
 
 Los programas con hilos de ejecución a menudo son más fáciles de manejar si se pueden organizar en componentes de productor/consumidor conectados por colas.
 
-![hilos-colas](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/productor-%20consumidor-hilos-colas.png)
+![hilos-colas](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/imagenes/productor-%20consumidor-holi-colas.png)
 
 En lugar de "compartir" datos, los hilos solo se coordinan enviándose datos entre ellos. Se puede pensar en los "pipes" de Unix, si se quiere
 
@@ -500,7 +500,7 @@ Pero hay Dos problemas principales:
 
 Un mensaje es simplemente un conjunto de bytes (un búfer), es decir, una representación "serializada" de algunos datos. Crear datos serializados en Python es fácil.
 
-usamos el modulo [pickled](https://github.com/arbarr20/python-notes/wiki/B10.-Generadores--Parte-2---SO-Python---Concurrencia-1#pickled de python
+usamos el modulo [pickled](https://github.com/arbarr20/python-notes/wiki/B10.-Generadores--Parte-2---SO-Python---Concurrencia-1#pickled) de python
 
 * `pickle.dump(someobj,f)`: serializa
 * `someobj = pickle.load(f)`: des-serializa
