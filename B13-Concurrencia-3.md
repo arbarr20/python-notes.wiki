@@ -700,6 +700,7 @@ Programación basada en eventos
 
 Sin usar yielf from
 
+ejemplo uso manejador de tareas con generadores:[generadores.py](https://github.com/arbarr20/python-notes/blob/main/concurrencia3_paralelismo/scripts/generadores/generadores.py): en los comentarios del script hay diferentes explicaciones que te harán entender mejor el script.
 
 Usando Yield from:
 
