@@ -93,9 +93,9 @@ No será un curso detallado de python desde cero, se nombraran algunos detalles 
 
 12. [Generadores Parte 3 Python Concurrencia 2 ](https://github.com/arbarr20/python-notes/wiki/B12-Generadores-parte-3)
 
-13. [Módulos asíncronos y paralelos en Python]()
+13. [Concurrencia 3 y paralelismo ](https://github.com/arbarr20/python-notes/wiki/B13-Concurrencia-3-y-Paralelismo)
 
-14. [Concurrencia 3 y paralelismo ](https://github.com/arbarr20/python-notes/wiki/B13-Concurrencia-3-y-Paralelismo)
+14. [Módulos asíncronos y paralelos en Python](https://github.com/arbarr20/python-notes/wiki/B15-M%C3%B3dulos-as%C3%ADncronos-y-paralelos-en-Python)
 
 15 [administradores de contexto - Context Manager (with, as)](administradores-de-contexto)
 
