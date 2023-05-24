@@ -93,13 +93,15 @@ No será un curso detallado de python desde cero, se nombraran algunos detalles 
 
 12. [Generadores Parte 3 Python Concurrencia 2 ](https://github.com/arbarr20/python-notes/wiki/B12-Generadores-parte-3)
 
-13. [Concurrencia 3 y paralelismo ](https://github.com/arbarr20/python-notes/wiki/B13-Concurrencia-3-y-Paralelismo)
+13. [Módulos asíncronos y paralelos en Python]()
 
-14 [administradores de contexto - Context Manager (with, as)](administradores-de-contexto)
+14. [Concurrencia 3 y paralelismo ](https://github.com/arbarr20/python-notes/wiki/B13-Concurrencia-3-y-Paralelismo)
 
-15. [algoritmos](algoritmos)
+15 [administradores de contexto - Context Manager (with, as)](administradores-de-contexto)
 
-    15.1 [Error de redondeo](https://realpython.com/python-rounding/)
+16. [algoritmos](algoritmos)
+
+    16.1 [Error de redondeo](https://realpython.com/python-rounding/)
 
 PD: mi redacción Y ortografía no son las mejores :disappointed:
 ***
